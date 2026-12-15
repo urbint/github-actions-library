@@ -31,6 +31,10 @@ inputs:
   s3_bucket_name:
     description: 'Optional S3 bucket name (passed as S3_BUCKET_NAME env to container)'
     required: false
+  public_assets_base_url:
+    description: 'Optional public assets CDN origin, e.g. https://icons.ws.integ.urbinternal.com (passed as PUBLIC_ASSETS_BASE_URL env to container)'
+    required: false
+    default: ''
 
 runs:
   using: 'composite'
@@ -100,6 +104,7 @@ runs:
           -e POSTGRES_DB=${{ inputs.postgres_db }} \
           -e AWS_REGION=${{ inputs.aws_region }} \
           -e S3_BUCKET_NAME=${{ inputs.s3_bucket_name }} \
+          -e PUBLIC_ASSETS_BASE_URL="${{ inputs.public_assets_base_url }}" \
           -e AWS_ACCESS_KEY_ID \
           -e AWS_SECRET_ACCESS_KEY \
           -e AWS_SESSION_TOKEN \
